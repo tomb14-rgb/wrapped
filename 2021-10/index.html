@@ -1,0 +1,391 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#09090C"><meta name="robots" content="noindex"><meta name="format-detection" content="telephone=no"><title>Tom’s Wrapped · October 2021</title><link rel="manifest" href="../manifest.webmanifest?v=3"><link rel="apple-touch-icon" href="../apple-touch-icon.png?v=3"><link rel="icon" type="image/png" sizes="192x192" href="../icon-192.png?v=3"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Wrapped"><meta property="og:title" content="Tom’s Wrapped · October 2021"><meta property="og:type" content="website"><meta property="og:description" content="1,710 plays · #1 Pain Interlude"><meta property="og:image" content="https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/e7/d0/25/e7d0257a-8fa2-a3c5-09d9-872c43cf7a43/artwork.jpg/600x600bb.jpg"><meta name="wrapped-build" content="2026-12-04T22:15:24+01:00"><link rel="preload" as="image" href="https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/e7/d0/25/e7d0257a-8fa2-a3c5-09d9-872c43cf7a43/artwork.jpg/600x600bb.jpg"><link rel="alternate" type="application/json" href="../data/2021-10.json"><style>
+:root{--c1:#9E9E9E;--c2:#9E9E9E;--c3:#4D4C4C;--c4:#9A9A9A;--base:#121212;
+--stage:#09090C;--t0:#fff;--t1:rgba(255,255,255,.9);--t2:rgba(255,255,255,.58);--t3:rgba(255,255,255,.38);--t4:rgba(255,255,255,.14);
+--accent:color-mix(in oklch,var(--c1) 55%,#fff);--up:#30d158;--down:#ff6961;
+--spring:cubic-bezier(.22,1,.36,1);--detent:cubic-bezier(.32,1.38,.62,1);--sine:cubic-bezier(.37,0,.63,1);
+--padx:max(16px,env(safe-area-inset-left),env(safe-area-inset-right));--gap:12px;--maxw:680px;--h1:104px;
+--sf:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Helvetica Neue",Helvetica,sans-serif;
+--display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Helvetica,sans-serif;
+--serif:"Charter","Bitstream Charter","Iowan Old Style","Sitka Text",Georgia,serif;
+--mono:"SF Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+--smoke:color-mix(in oklch,#0D0D11 54%,transparent);
+--rim:inset 0 1px 1px rgba(255,255,255,.52),inset 1px 0 1px rgba(255,255,255,.22),inset 0 -1px 1px rgba(255,255,255,.06);
+--prism:-.5px -.5px 0 rgba(130,215,255,.14),.5px .5px 0 rgba(255,120,185,.1);
+--contact:0 2px 6px rgba(0,0,0,.38);--bloom:0 24px 52px -12px color-mix(in oklch,rgba(0,0,0,.58) 82%,var(--c1));
+--silk:linear-gradient(155deg,rgba(255,255,255,.18) 0%,rgba(255,255,255,.02) 55%,rgba(0,0,0,.04) 100%);
+--well:rgba(0,0,0,.44);--well-fx:inset 0 1.5px 3px rgba(0,0,0,.28),0 1px 0 rgba(255,255,255,.11)}
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--stage);color-scheme:dark;overflow-x:hidden;overflow-x:clip;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:var(--t1);font:400 16px/1.55 var(--sf);letter-spacing:-.011em;
+-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-kerning:normal;
+font-feature-settings:"cv02","cv03","cv04","cv11";-webkit-tap-highlight-color:transparent;overflow-x:hidden;overflow-x:clip}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}ol,ul{list-style:none}a{color:inherit;text-decoration:none}
+img{display:block}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.spec{font:600 10.5px/1.2 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--t2)}
+.lab,.kicker,.chip,.big span,.ro span,.f .l,.persona .l,.cap small{font:600 10.5px/1.2 var(--sf);letter-spacing:.08em;text-transform:uppercase;font-variant-numeric:tabular-nums}
+.lab{color:var(--t2)}
+
+/* living backdrop: two layers of slow ink blobs; the hidden one takes the next artwork's colours, then they cross-fade */
+.mesh{position:fixed;top:0;left:0;right:0;height:100vh;height:100lvh;z-index:-3;overflow:hidden;background:var(--stage);pointer-events:none}
+.ml{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1.8s var(--spring),visibility 0s 1.8s}
+.ml.on{opacity:1;visibility:visible;transition:opacity 1.8s var(--spring),visibility 0s}
+.ml i{position:absolute;width:82vmax;height:82vmax;border-radius:50%;opacity:.8;will-change:transform;
+background:radial-gradient(closest-side,var(--ink) 0%,color-mix(in oklch,var(--ink) 66%,transparent) 34%,color-mix(in oklch,var(--ink) 24%,transparent) 66%,transparent 100%)}
+.ml:not(.on) i{animation-play-state:paused}
+.ml i:nth-child(1){--ink:var(--m1,var(--c1));top:-36vmax;left:-30vmax;animation:d1 18s var(--sine) infinite alternate}
+.ml i:nth-child(2){--ink:var(--m2,var(--c2));top:-18vmax;right:-48vmax;opacity:.66;animation:d2 22s var(--sine) infinite alternate}
+.ml i:nth-child(3){--ink:var(--m3,var(--c3));bottom:-50vmax;left:-24vmax;opacity:.58;animation:d3 20s var(--sine) infinite alternate}
+.ml i:nth-child(4){--ink:var(--m4,var(--c4));bottom:-44vmax;right:-36vmax;opacity:.46;animation:d4 24s var(--sine) infinite alternate}
+.mesh::after{content:"";position:absolute;inset:0;background:radial-gradient(130% 80% at 20% 0%,transparent 32%,rgba(9,9,12,.5) 70%,rgba(9,9,12,.82))}
+@keyframes d1{50%{transform:translate3d(12vmax,14vmax,0) rotate(40deg) scale(1.2,.84)}to{transform:translate3d(24vmax,28vmax,0) rotate(80deg) scale(1.06,1.14)}}
+@keyframes d2{50%{transform:translate3d(-14vmax,18vmax,0) rotate(-36deg) scale(.86,1.16)}to{transform:translate3d(-26vmax,32vmax,0) rotate(-70deg) scale(.92,.96)}}
+@keyframes d3{50%{transform:translate3d(16vmax,-10vmax,0) rotate(30deg) scale(1.16,.88)}to{transform:translate3d(28vmax,-24vmax,0) rotate(64deg) scale(1.08,1.1)}}
+@keyframes d4{50%{transform:translate3d(-10vmax,-16vmax,0) rotate(-44deg) scale(1.14,.9)}to{transform:translate3d(-24vmax,-30vmax,0) rotate(-84deg) scale(1.18,1.04)}}
+/* bead-blasted micro-grain against banding */
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.015;mix-blend-mode:overlay;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* smoked liquid glass. Key light 135deg: windward rim top + left, leeward rim bottom + right, internal caustics */
+.glass{position:relative;isolation:isolate;background:var(--smoke);
+-webkit-backdrop-filter:blur(40px) saturate(205%) contrast(108%) brightness(.94);backdrop-filter:blur(40px) saturate(205%) contrast(108%) brightness(.94);
+border:.5px solid rgba(255,255,255,.08);border-top-color:rgba(255,255,255,.38);border-left-color:rgba(255,255,255,.38);
+box-shadow:var(--rim),var(--contact),var(--bloom)}
+.glass::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;
+background:linear-gradient(135deg,rgba(255,255,255,.1),rgba(255,255,255,0) 42%)}
+/* studio sheen: rolls across the glass after the pointer, damped in script */
+.sheen{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:4;opacity:0;
+background:radial-gradient(520px circle at var(--mx,20%) var(--my,0%),rgba(255,255,255,.17),transparent 65%);transition:opacity .6s var(--spring)}
+[data-glint].lit > .sheen{opacity:1}
+
+.nav{position:fixed;inset:0 0 auto;z-index:20;padding:env(safe-area-inset-top) var(--padx) 0}
+.nav::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;pointer-events:none;background:color-mix(in oklch,#0D0D11 54%,transparent);
+-webkit-backdrop-filter:blur(40px) saturate(205%);backdrop-filter:blur(40px) saturate(205%);
+box-shadow:inset 0 -.5px 0 rgba(255,255,255,.1),0 10px 30px -14px rgba(0,0,0,.8);transition:opacity .45s var(--spring)}
+.nav.on::before{opacity:1}
+.nav-in{max-width:var(--maxw);height:56px;margin:0 auto;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+.nav .t{font-weight:600;font-size:17px;color:var(--t1);opacity:0;transform:translateY(8px);transition:opacity .45s var(--spring),transform .45s var(--spring)}
+.nav.on .t{opacity:1;transform:none}
+.back{justify-self:start;display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 16px 0 12px;border-radius:9999px;font-size:16px;font-weight:600;color:var(--t1)}
+.back.glass{background:var(--silk),var(--smoke)}
+
+main{max-width:var(--maxw);margin:0 auto;padding:calc(68px + env(safe-area-inset-top)) var(--padx) calc(64px + env(safe-area-inset-bottom));counter-reset:ch}
+.head{padding:8px 4px 26px}
+.head .spec{display:flex;gap:10px;align-items:center}
+.head .spec .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+/* sized so the longest month name fits a phone: about .6em per letter at -.04em tracking */
+h1{font:700 min(var(--h1),22vw,calc((min(100vw,var(--maxw)) - 40px) / (var(--len,6) * .6)))/.98 var(--display);letter-spacing:-.04em;margin-top:12px;color:var(--t0);
+background:linear-gradient(135deg,#fff 30%,rgba(255,255,255,.62));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.eyebrow{margin-top:10px;font:italic 400 21px/1.4 var(--serif);letter-spacing:-.008em;color:var(--t2)}
+.chips{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}
+.chip{padding:8px 12px;border-radius:9999px;color:var(--t1);background:var(--well);box-shadow:var(--well-fx)}
+
+/* soft acrylic media: inner glass edge, a soft diagonal crystal sheen, contact shadow + hue-tinted ambient bloom */
+.art{position:relative;display:block;overflow:hidden;border-radius:var(--r,12px);background:#111116;isolation:isolate;container-type:inline-size;
+box-shadow:var(--contact),var(--bloom)}
+.art img{width:100%;height:100%;object-fit:cover}
+.art::after,.tile::after{content:"";position:absolute;inset:0;z-index:2;border-radius:inherit;pointer-events:none;
+background:linear-gradient(135deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,.07) 26%,rgba(255,255,255,0) 52%);
+box-shadow:inset 0 0 0 .5px rgba(255,255,255,.32),inset 0 1px 1px rgba(255,255,255,.28)}
+.ph{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;font-size:clamp(14px,34cqi,140px);color:rgba(255,255,255,.9);
+background:linear-gradient(135deg,hsl(var(--h) 62% 50%),hsl(calc(var(--h) + 50) 58% 28%))}
+
+/* hero plaque: outer 30 = cover 20 + padding 10, prismatic dispersion on the rim */
+.hero{padding:10px;border-radius:30px;box-shadow:var(--rim),var(--prism),var(--contact),var(--bloom)}
+.deck{position:relative;padding-right:17%}
+.deck .art{--r:20px;aspect-ratio:1;z-index:2}
+.vinyl{position:absolute;top:50%;margin-top:-39.5%;right:0;width:79%;aspect-ratio:1;border-radius:50%;z-index:1;
+background:
+ radial-gradient(circle,#0b0b0d 0 1.6%,transparent 1.7%),
+ radial-gradient(circle,transparent 0 17%,rgba(0,0,0,.65) 17.4%,transparent 18.2%),
+ repeating-radial-gradient(circle,rgba(255,255,255,.035) 0 .6px,rgba(0,0,0,0) .6px 2.2px),
+ conic-gradient(from 135deg,#0c0c0f,#2c2c33 8%,#0c0c0f 20%,#0c0c0f 46%,#26262d 58%,#0c0c0f 70%,#0c0c0f);
+box-shadow:var(--contact),0 20px 40px -12px rgba(0,0,0,.7),inset 0 0 0 .5px rgba(255,255,255,.12);animation:spin 12s linear infinite}
+.vinyl::before{content:"";position:absolute;inset:32%;border-radius:50%;background:var(--label) center/cover,var(--c1);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.2)}
+.vinyl::after{content:"";position:absolute;inset:48.4%;border-radius:50%;background:#09090C;box-shadow:inset 0 1px 1px rgba(0,0,0,.8)}
+@keyframes spin{to{transform:rotate(1turn)}}
+.hero-meta{padding:18px 10px 10px}
+.hero-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.kicker{color:var(--t2)}
+.hero h2{font:700 clamp(28px,8.6vw,40px)/1.14 var(--serif);letter-spacing:-.016em;margin-top:10px;text-wrap:balance;color:var(--t1)}
+.hero .by{font:italic 400 21px/1.4 var(--serif);letter-spacing:-.008em;color:var(--t2);margin-top:4px}
+/* holographic seal: iridescent foil that shifts hue with the pointer */
+.seal{flex:none;position:relative;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+font:700 11px/1 var(--sf);letter-spacing:.02em;color:rgba(13,13,17,.82);font-variant-numeric:tabular-nums;
+background:conic-gradient(from 135deg,#ffd6e8,#c9f1ff,#d8ffd9,#fff4c2,#e7d3ff,#ffd6e8);
+filter:hue-rotate(calc(var(--hx,.2) * 300deg)) saturate(140%);transition:filter .4s var(--spring);
+box-shadow:inset 0 1px 1px rgba(255,255,255,.9),inset 0 -1px 1px rgba(0,0,0,.2),var(--contact)}
+.seal::before{content:"";position:absolute;inset:4px;border-radius:50%;border:.5px dashed rgba(13,13,17,.32)}
+/* silk-crowned pill tinted by the cover; the play disc is concentric: 25 = 18 + 7 */
+.pill{position:relative;display:inline-flex;align-items:center;gap:12px;margin-top:22px;height:50px;padding:0 24px 0 7px;border-radius:9999px;
+color:#fff;font:600 16px/1 var(--sf);letter-spacing:-.011em;
+background:var(--silk),color-mix(in oklch,var(--c1) 42%,rgba(13,13,17,.72));
+-webkit-backdrop-filter:blur(24px) saturate(205%);backdrop-filter:blur(24px) saturate(205%);
+border:.5px solid rgba(255,255,255,.08);border-top-color:rgba(255,255,255,.38);border-left-color:rgba(255,255,255,.38);
+box-shadow:var(--rim),var(--contact),0 14px 30px -12px color-mix(in oklch,var(--c1) 55%,transparent)}
+.pill .pi{width:36px;height:36px;border-radius:9999px;display:grid;place-items:center;color:#0D0D11;background:var(--silk),var(--accent);
+box-shadow:inset 0 1px 1px rgba(255,255,255,.6),0 2px 6px rgba(0,0,0,.3)}
+.pill svg{transform:translateX(1.5px)}
+@media (min-width:600px){.hero{display:grid;grid-template-columns:330px 1fr;gap:10px;align-items:end}.hero-meta{padding:10px 14px}}
+
+/* the month in numbers: one monumental figure, three readouts in a milled well (30 = 20 + 10) */
+.stats{margin-top:var(--gap);padding:22px 20px 10px;border-radius:30px}
+.big b{display:block;font:700 clamp(64px,24vw,104px)/.98 var(--display);letter-spacing:-.04em;color:var(--t0);font-variant-numeric:tabular-nums}
+.big span,.ro span{color:var(--t2)}
+.big span{display:block;margin-top:10px}
+.ros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:20px -10px 0;padding:16px 4px;border-radius:20px;background:var(--well);box-shadow:var(--well-fx)}
+.ro{display:flex;flex-direction:column;align-items:center;gap:7px;padding:0 6px}
+.ro b{font:700 clamp(22px,6.6vw,28px)/1 var(--display);letter-spacing:-.03em;color:var(--t0);font-variant-numeric:tabular-nums}
+
+/* chapters: Charter titles under a quiet index marker */
+.sec{margin-top:60px}
+.sh{display:flex;flex-direction:column;gap:8px;font:700 clamp(28px,8vw,40px)/1.14 var(--serif);letter-spacing:-.016em;padding:0 4px 18px;color:var(--t1)}
+.sh::before{counter-increment:ch;content:counter(ch,decimal-leading-zero) " //";font:600 10.5px/1.2 var(--mono);letter-spacing:.08em;color:var(--t3)}
+.sh small{font:italic 400 19px/1.4 var(--serif);letter-spacing:-.008em;color:var(--t2)}
+
+/* artists: tiles 28 with badge inset 14 (pill 28 = 14 radius); the #1 tile 32 with inset 14 (pill 36 = 18 radius) */
+.bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.tile{position:relative;display:block;overflow:hidden;isolation:isolate;container-type:inline-size;aspect-ratio:1;border-radius:28px;background:#111116;
+box-shadow:var(--contact),var(--bloom)}
+.tile.lg{grid-column:span 2;aspect-ratio:4/3;border-radius:32px}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile.person img{object-position:50% 28%}
+.tile::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(9,9,12,0) 44%,rgba(9,9,12,.78))}
+.badge{position:absolute;top:14px;left:14px;z-index:3;min-width:28px;height:28px;padding:0 9px;border-radius:9999px;display:grid;place-items:center;
+font:600 12px/1 var(--sf);font-variant-numeric:tabular-nums;color:var(--t1);background:var(--silk),var(--smoke);
+-webkit-backdrop-filter:blur(20px) saturate(205%);backdrop-filter:blur(20px) saturate(205%);box-shadow:var(--rim),0 2px 6px rgba(0,0,0,.3)}
+.cap{position:absolute;left:16px;right:16px;bottom:14px;z-index:3;display:flex;flex-direction:column;gap:3px}
+.cap b{font-size:17px;font-weight:600;line-height:1.2;letter-spacing:-.02em;color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cap small{color:rgba(255,255,255,.7);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tile.lg .cap{left:18px;bottom:18px}.tile.lg .cap b{font:700 clamp(28px,8.6vw,40px)/1.14 var(--serif);letter-spacing:-.016em}
+.tile.lg .badge{height:36px;min-width:36px;font-size:14px}
+@media (min-width:600px){.bento{grid-template-columns:repeat(4,minmax(0,1fr))}.tile.lg{grid-row:span 2;aspect-ratio:1}}
+
+/* albums: spatial cover flow, edge to edge. Script sets each cover's offset (--tx), turn (--d) and depth (--ad)
+   from the scroll position alone, so covers stay locked to the finger: no transitions, no per-frame filters */
+.flow{--cw:min(62vw,300px);position:relative;display:flex;gap:0;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;
+scroll-snap-type:x mandatory;scrollbar-width:none;padding:8px calc(50vw - var(--cw) / 2 + 16px) 44px;margin:0 calc(50% - 50vw);perspective:1400px}
+.flow::-webkit-scrollbar{display:none}
+.cf{flex:none;width:var(--cw);margin:0 -16px;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;transform-style:preserve-3d;will-change:transform;
+transform:translate3d(var(--tx,0px),0,0) rotateY(calc(var(--d,0) * -44deg)) translateZ(calc(var(--ad,0) * var(--cw) * -.5));opacity:calc(1 - var(--ad,0) * .3)}
+.cf .art{--r:24px;width:100%;aspect-ratio:1;-webkit-box-reflect:below 3px linear-gradient(transparent 72%,rgba(255,255,255,.16))}
+.cf .art::before{content:"";position:absolute;inset:0;z-index:3;border-radius:inherit;background:#000;opacity:calc(var(--ad,0) * .38);pointer-events:none}
+.cf .meta{margin-top:18px;text-align:center;max-width:100%;opacity:calc(1 - var(--ad,0) * 1.6)}
+.cf .meta b{display:block;font-size:17px;font-weight:600;letter-spacing:-.02em;color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cf .meta small{display:block;margin-top:5px}
+.cf .no{top:10px;left:10px}
+
+/* genres: luminous liquid-light pills in milled wells */
+.genres{padding:14px 20px;border-radius:30px}
+.g{display:grid;grid-template-columns:minmax(0,8.4em) 1fr 4.2ch;align-items:center;gap:14px;padding:10px 0;font-size:15px}
+.g-n{font-weight:600;color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g-b{height:10px;border-radius:9999px;background:var(--well);overflow:hidden;box-shadow:var(--well-fx)}
+.g-b i{display:block;height:100%;min-width:10px;border-radius:inherit;transform-origin:left center;
+background:linear-gradient(180deg,rgba(255,255,255,.96),rgba(255,255,255,.7));box-shadow:inset 0 1px 0 #fff,0 0 10px rgba(255,255,255,.22)}
+.g:first-child .g-b i{background:linear-gradient(90deg,color-mix(in oklch,var(--c2) 50%,#fff),var(--accent));
+box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 0 14px color-mix(in oklch,var(--accent) 60%,transparent)}
+.g.other .g-n{font-weight:500;color:var(--t2)}.g.other .g-b i{background:var(--t4);box-shadow:none}
+.g-v{text-align:right;color:var(--t2);font:600 13px/1 var(--sf);font-variant-numeric:tabular-nums}
+
+/* highlights: liner notes, a timestamp readout and a rotary dial (card 28 = inner 12 + padding 16) */
+.fun{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.f{display:flex;flex-direction:column;min-width:0;min-height:168px;padding:16px;border-radius:28px}
+.f .l{color:var(--t2);margin-top:auto;padding-top:14px}
+.f .v{font:600 22px/1.14 var(--display);letter-spacing:-.025em;color:var(--t1);overflow-wrap:anywhere;margin-top:6px}
+.f .s{font-size:13px;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px;font-variant-numeric:tabular-nums}
+.f.niche .v{font:italic 700 26px/1.14 var(--serif);letter-spacing:-.016em}
+.oled{align-self:flex-start;padding:10px 13px 9px;border-radius:12px;background:#030304;
+box-shadow:inset 0 2px 4px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.11);font:600 26px/1 var(--mono);letter-spacing:.02em;
+color:#fff;text-shadow:0 0 10px rgba(255,255,255,.45),0 0 2px rgba(255,255,255,.8);font-variant-numeric:tabular-nums}
+.dial{position:relative;width:62px;height:62px;border-radius:50%;
+background:repeating-conic-gradient(from -1deg,rgba(255,255,255,.55) 0 2deg,transparent 2deg 30deg),conic-gradient(from 135deg,#3a3a42,#16161a 25%,#2e2e35 50%,#121215 75%,#3a3a42);
+box-shadow:inset 0 1px 1px rgba(255,255,255,.4),inset 0 -1px 1px rgba(0,0,0,.6),var(--contact),0 10px 20px -8px rgba(0,0,0,.7)}
+.dial::before{content:"";position:absolute;inset:7px;border-radius:50%;background:conic-gradient(from 135deg,#2b2b31,#0e0e11 30%,#26262c 55%,#0d0d10 80%,#2b2b31);
+box-shadow:inset 0 1px 1px rgba(255,255,255,.18),0 1px 2px rgba(0,0,0,.6)}
+.dial .needle{position:absolute;left:calc(50% - 1px);top:6px;width:2px;height:calc(50% - 6px);border-radius:2px;background:var(--accent);
+transform-origin:50% 100%;transform:rotate(var(--a));box-shadow:0 0 8px var(--accent);transition:transform .9s var(--detent)}
+.dial::after{content:"";position:absolute;inset:calc(50% - 4px);border-radius:50%;background:#d9d9e0;box-shadow:inset 0 -1px 1px rgba(0,0,0,.4)}
+.f .ico{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;color:var(--t1);
+background:var(--silk),rgba(255,255,255,.08);box-shadow:var(--rim),var(--contact)}
+.f .ico svg{width:18px;height:18px}
+
+/* listening personality: frosted quartz, the one light card */
+.persona{position:relative;isolation:isolate;margin-top:var(--gap);padding:22px 22px 24px;border-radius:30px;color:#0D0D11;
+background:linear-gradient(135deg,rgba(255,255,255,.42),rgba(255,255,255,0) 58%),color-mix(in oklch,#F9F9FB 72%,transparent);
+-webkit-backdrop-filter:blur(34px) saturate(195%) contrast(104%) brightness(1.04);backdrop-filter:blur(34px) saturate(195%) contrast(104%) brightness(1.04);
+border:.5px solid rgba(255,255,255,.3);border-top-color:rgba(255,255,255,.9);border-left-color:rgba(255,255,255,.9);
+box-shadow:inset 0 1px 1px #fff,inset 1px 0 1px rgba(255,255,255,.7),inset 0 -1px 1px rgba(0,0,0,.06),var(--contact),var(--bloom)}
+.persona .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.persona .l{color:rgba(13,13,17,.58)}
+.persona h2{font:italic 700 clamp(32px,9.4vw,44px)/1.14 var(--serif);letter-spacing:-.016em;margin-top:14px;text-wrap:balance;color:rgba(13,13,17,.9)}
+.persona p.line{margin-top:12px;font-size:17px;line-height:1.55;color:rgba(13,13,17,.62)}
+.persona .ed{margin-top:18px;color:rgba(13,13,17,.38)}
+
+/* lists: no divider lines; rows concentric with the panel (30 = 20 + 10) */
+.list{border-radius:30px;padding:10px}
+.row{position:relative;display:flex;align-items:center;gap:12px;min-height:68px;padding:8px 12px 8px 6px;border-radius:20px}
+.row::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:rgba(255,255,255,.06);opacity:0;pointer-events:none;transition:opacity .28s var(--spring)}
+.rk{width:30px;flex:none;text-align:center;font:600 13px/1 var(--sf);color:var(--t3);font-variant-numeric:tabular-nums}
+.row .art{--r:12px;width:52px;height:52px;flex:none;box-shadow:var(--contact),0 8px 16px -6px rgba(0,0,0,.5)}
+.rm{flex:1;min-width:0;display:flex;flex-direction:column}
+.rm b{font-size:16px;font-weight:600;letter-spacing:-.015em;color:var(--t1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rm small{font-size:14px;color:var(--t2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rv{flex:none;font:600 14px/1 var(--sf);color:var(--t2);font-variant-numeric:tabular-nums}
+.chev{flex:none;width:8px;height:14px;color:var(--t3)}
+.mi{width:52px;height:52px;flex:none;border-radius:12px;display:grid;place-items:center;color:var(--t1);
+background:var(--silk),rgba(255,255,255,.08);box-shadow:var(--rim),var(--contact)}
+.mi svg{width:22px;height:22px}
+.up{color:var(--up)}.down{color:var(--down)}
+.stack{display:flex;flex:none}
+.stack .art{--r:8px;width:32px;height:32px;margin-left:-9px;box-shadow:0 0 0 1.5px #0D0D11,var(--contact)}
+.stack .art:first-child{margin-left:0}
+.num{flex:none;font:700 24px/1 var(--display);letter-spacing:-.03em;min-width:1.4ch;text-align:right;color:var(--t0);font-variant-numeric:tabular-nums}
+
+/* playlist: outer 30 = player 18 + padding 12 */
+.embed{padding:12px;border-radius:30px}
+.embed iframe{display:block;margin:0 auto;border-radius:18px}
+.empty{padding:32px 20px;border-radius:30px;text-align:center;color:var(--t2);font:italic 400 21px/1.4 var(--serif)}
+
+/* archive: each month is an edition with its #1 cover (30 = 20 + 10) */
+.months{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
+.month-card{position:relative;display:flex;flex-direction:column;min-width:0;padding:10px 10px 16px;border-radius:30px}
+.month-card .art{--r:20px;aspect-ratio:1}
+.month-card .spec{margin:14px 6px 0;font-size:9.5px}
+.month-card b{margin:6px 6px 0;font:700 24px/1.14 var(--serif);letter-spacing:-.016em;color:var(--t1)}
+.month-card small{margin:4px 6px 0;font-size:13px;color:var(--t2);font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.month-card .tops{font:italic 400 15px/1.4 var(--serif);letter-spacing:-.008em}
+
+/* iPad and wider: a roomier column with larger covers in portrait; landscape lays the month out as a 12-column spread */
+@media (min-width:768px){
+:root{--maxw:860px;--gap:16px;--h1:136px;--padx:max(32px,env(safe-area-inset-left),env(safe-area-inset-right))}
+main{padding-top:calc(84px + env(safe-area-inset-top))}
+.sec{margin-top:72px}
+.hero{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px}.hero-meta{padding:14px 18px}
+.flow{--cw:340px}
+.fun{grid-template-columns:repeat(4,minmax(0,1fr))}
+.months{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1024px){
+:root{--maxw:1180px}
+.flow{--cw:380px}
+.months{grid-template-columns:repeat(4,minmax(0,1fr))}
+main:has(> .hero){display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start}
+main:has(> .hero) > *{grid-column:1/-1;min-width:0}
+main > .hero{grid-column:1/9}
+main > .stats{grid-column:9/-1;margin-top:0;align-self:stretch;display:flex;flex-direction:column;justify-content:space-between}
+main:has(> .fun) > [aria-labelledby=h-genres]{grid-column:1/8}
+main:has(> [aria-labelledby=h-genres]) > .fun{grid-column:8/-1;align-self:end;grid-template-columns:repeat(2,minmax(0,1fr))}
+main:has(> [aria-labelledby=h-mom]) > .persona{grid-column:1/6;align-self:end;margin-top:72px}
+main:has(> .persona) > [aria-labelledby=h-mom]{grid-column:6/-1}
+main > [aria-labelledby=h-songs]{grid-column:1/8}
+main > [aria-labelledby=h-pl]{grid-column:8/-1;position:sticky;top:calc(76px + env(safe-area-inset-top))}}
+
+/* buoyant plunger: rest, hover float, focus halo, hydraulic press. Transform and filter only */
+a{outline:none}
+a:focus-visible{outline:3px solid color-mix(in oklch,var(--accent) 60%,transparent);outline-offset:3px}
+.row:focus-visible{outline-offset:-3px}
+.tile,.pill,.hero .art,.back,.stack .art,.month-card,.cf .art{transition:transform .28s var(--spring),filter .28s var(--spring)}
+@media (hover:hover){
+.tile:hover,.month-card:hover,.hero .art:hover,.pill:hover,.back:hover,.stack .art:hover,.cf.on .art:hover{transform:translateY(-2px);filter:brightness(1.04)}
+.row:hover::before{opacity:1}}
+.tile:active,.hero .art:active,.month-card:active,.cf .art:active,.pill:active,.back:active,.stack .art:active{transform:scale(.972);filter:brightness(.97);transition-duration:110ms}
+.tile:active,.hero .art:active,.cf .art:active,.stack .art:active{box-shadow:0 1px 3px rgba(0,0,0,.45)}
+.month-card:active,.pill:active,.back:active{box-shadow:var(--rim),0 1px 3px rgba(0,0,0,.45)}
+.row:active::before{opacity:1;background:rgba(0,0,0,.24);transition-duration:110ms}
+
+/* choreography: the top of the page rises on load; every chapter after it arrives in a 50ms wave as it scrolls in */
+@keyframes rise{from{opacity:0;transform:translateY(18px) scale(.985)}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes reveal{from{opacity:0;transform:translateY(10px)}}
+main > .head,main > .hero,main > .stats{animation:rise 1s var(--spring) backwards}
+main > .hero{animation-delay:50ms}main > .stats{animation-delay:100ms}
+.js .wv{opacity:0}
+.js .in .wv,.js .wv.in{opacity:1;animation:reveal .6s var(--spring) backwards;animation-delay:calc(var(--i,0) * 40ms)}
+.js .sec:not(.in) .g-b i{transform:scaleX(0)}
+.js .sec.in .g-b i,html:not(.js) .g-b i{animation:grow 1.2s var(--spring) backwards;animation-delay:calc(var(--i,0) * 50ms + 200ms)}
+@media (prefers-reduced-motion:reduce){
+.ml i,main > *,.g-b i,html:not(.js) .g-b i,.vinyl,.js .in .wv,.js .wv.in{animation:none}
+.ml{transition-duration:.01s}
+.nav .t,.cf,.dial .needle,.tile,.pill,.row::before,.hero .art,.back,.month-card,.cf .art,.stack .art{transition:none}
+.tile:active,.hero .art:active,.month-card:active,.cf .art:active,.pill:active,.back:active,.stack .art:active,
+.tile:hover,.month-card:hover,.hero .art:hover,.pill:hover,.back:hover,.stack .art:hover,.cf.on .art:hover{transform:none}}
+</style></head><body><div class="mesh" aria-hidden="true"><div class="ml on"><i></i><i></i><i></i><i></i></div><div class="ml"><i></i><i></i><i></i><i></i></div></div><div class="grain" aria-hidden="true"></div><header class="nav"><div class="nav-in"><a class="back glass" href="../"><svg viewBox="0 0 12 20" width="11" height="19" aria-hidden="true"><path d="M10 2 2 10l8 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Wrapped</span></a><span class="t" aria-hidden="true">October</span><span></span></div></header><main><header class="head"><p class="spec"><span class="dot" aria-hidden="true"></span>Edition // 2021.10</p><h1 style="--len:7">October</h1><p class="eyebrow">Tom&#8217;s Wrapped, 2021</p><div class="chips"><span class="chip">From listening history · Apple Music &amp; Spotify</span></div></header><section class="hero glass" data-glint aria-labelledby="h-top"><div class="deck"><span class="vinyl" style="--label:url(&quot;https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/e7/d0/25/e7d0257a-8fa2-a3c5-09d9-872c43cf7a43/artwork.jpg/200x200bb.jpg&quot;)" aria-hidden="true"></span><a class="art" href="https://music.apple.com/gb/album/pain-interlude/1589684237?i=1589684238" target="_blank" rel="noopener" aria-label="Pain Interlude by Tskinz in Apple Music"><img src="https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/e7/d0/25/e7d0257a-8fa2-a3c5-09d9-872c43cf7a43/artwork.jpg/600x600bb.jpg" width="600" height="600" alt="" decoding="async" fetchpriority="high"></a></div><div class="hero-meta"><div class="hero-top"><p class="kicker">Number one · 21 plays</p><span class="seal" aria-hidden="true">N°1</span></div><h2 id="h-top">Pain Interlude</h2><p class="by">Tskinz</p><a class="pill" href="https://music.apple.com/gb/album/pain-interlude/1589684237?i=1589684238" target="_blank" rel="noopener"><span class="pi"><svg viewBox="0 0 14 16" width="13" height="15" aria-hidden="true"><path d="M2 1.6v12.8c0 .8.9 1.3 1.6.9l10-6.4c.6-.4.6-1.3 0-1.7l-10-6.4C2.9.3 2 .8 2 1.6Z" fill="currentColor"/></svg></span><span>Play in Apple Music</span></a></div><span class="sheen" aria-hidden="true"></span></section><section class="stats glass" data-glint aria-label="Month in numbers"><div class="big"><b>1,710</b><span>Plays</span></div><div class="ros"><div class="ro"><b>119h</b><span>Listened</span></div><div class="ro"><b>595</b><span>Artists</span></div><div class="ro"><b>806</b><span>Songs</span></div></div><span class="sheen" aria-hidden="true"></span></section><section class="sec" aria-labelledby="h-artists" data-art="https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages112/v4/1b/71/65/1b716513-b0c1-9c6b-45aa-cbb9198248cc/01607cf1-1d52-43d2-84ce-d6fc1f4a3475_ami-identity-7665599cc626d803af7956b3691905e7-2022-11-30T21-07-19.526Z_cropped.png/200x200cc.jpg"><h2 class="sh" id="h-artists">Top artists</h2><div class="bento"><a class="tile lg person" data-glint href="https://music.apple.com/gb/artist/drake/271256" target="_blank" rel="noopener" aria-label="Drake, rank 1, 102 plays in Apple Music"><img src="https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages112/v4/1b/71/65/1b716513-b0c1-9c6b-45aa-cbb9198248cc/01607cf1-1d52-43d2-84ce-d6fc1f4a3475_ami-identity-7665599cc626d803af7956b3691905e7-2022-11-30T21-07-19.526Z_cropped.png/600x600cc.jpg" width="600" height="600" alt="" decoding="async" loading="lazy"><span class="badge" aria-hidden="true">1</span><span class="cap"><b>Drake</b><small>102 plays</small></span><span class="sheen" aria-hidden="true"></span></a><a class="tile person" href="https://music.apple.com/gb/artist/gunna/1236267297" target="_blank" rel="noopener" aria-label="Gunna, rank 2, 43 plays in Apple Music"><img src="https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/d9/5b/32/d95b320a-b787-30d2-c3ea-98563baf2a10/ami_U003aidentity_U003abfb24f2c81be11d69911fe7bb9b04e61-2026-10-09T01-36-17.005Z_cropped.png/600x600cc.jpg" width="600" height="600" alt="" decoding="async" loading="lazy"><span class="badge" aria-hidden="true">2</span><span class="cap"><b>Gunna</b><small>43 plays</small></span></a><a class="tile person" href="https://music.apple.com/gb/artist/1200089113" target="_blank" rel="noopener" aria-label="NAV, rank 3, 35 plays in Apple Music"><img src="https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages211/v4/08/a7/07/08a7077b-ab4f-006e-581c-9f47bfd2425a/ami-identity-2bd58b909ed9078412f77136593d3b70-2026-02-19T16-09-23.853Z_cropped.png/600x600cc.jpg" width="600" height="600" alt="" decoding="async" loading="lazy"><span class="badge" aria-hidden="true">3</span><span class="cap"><b>NAV</b><small>35 plays</small></span></a><a class="tile person" href="https://music.apple.com/gb/artist/lorde/602767352" target="_blank" rel="noopener" aria-label="Lorde, rank 4, 31 plays in Apple Music"><img src="https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/76/ca/e2/76cae283-f3ba-aa7f-6256-1817e9b5179f/ami-identity-2d92b3a772aa3368c092544fed8cac42-2026-06-26T22-33-16.704Z_cropped.png/600x600cc.jpg" width="600" height="600" alt="" decoding="async" loading="lazy"><span class="badge" aria-hidden="true">4</span><span class="cap"><b>Lorde</b><small>31 plays</small></span></a><a class="tile person" href="https://music.apple.com/gb/artist/pinkpantheress/1552521489" target="_blank" rel="noopener" aria-label="PinkPantheress, rank 5, 22 plays in Apple Music"><img src="https://is1-ssl.mzstatic.com/image/thumb/AMCArtistImages221/v4/15/ef/7d/15ef7db9-e60a-5097-7de1-9684e442cc59/ami-identity-0e3e2a860a106797bf20c03ba8e4ea3b-2025-04-03T15-10-14.141Z_cropped.png/600x600cc.jpg" width="600" height="600" alt="" decoding="async" loading="lazy"><span class="badge" aria-hidden="true">5</span><span class="cap"><b>PinkPantheress</b><small>22 plays</small></span></a></div></section><section class="sec" aria-labelledby="h-albums"><h2 class="sh" id="h-albums">Top albums</h2><div class="flow" role="list"><a class="cf" data-art="https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/cb/6b/5f/cb6b5fc3-8d35-908a-18e6-6f8eda46ce11/21UM1IM07521.rgb.jpg/200x200bb.jpg" href="https://music.apple.com/gb/album/tsu/1584449196" target="_blank" rel="noopener" aria-label="Certified Lover Boy by Drake, rank 1, 28 plays in Apple Music"><span class="art"><img src="https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/cb/6b/5f/cb6b5fc3-8d35-908a-18e6-6f8eda46ce11/21UM1IM07521.rgb.jpg/600x600bb.jpg" width="600" height="600" alt="" decoding="async" loading="lazy"><span class="badge no" aria-hidden="true">1</span></span><span class="meta"><b>Certified Lover Boy</b><small class="lab">Drake · 28 plays</small></span></a><a class="cf" data-art="https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/18/9d/b8/189db80b-bfa8-89d1-1514-5fcb7e5cf8f4/00602557611526.rgb.jpg/200x200bb.jpg" href="https://music.apple.com/gb/album/gyalchester/1440891750" target="_blank" rel="noopener" aria-label="More Life by Drake, rank 2, 26 plays in Apple Music"><span class="art"><img src="https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/18/9d/b8/189db80b-bfa8-89d1-1514-5fcb7e5cf8f4/00602557611526.rgb.jpg/600x600bb.jpg" width="600" height="600" alt="" decoding="async" loading="lazy"><span class="badge no" aria-hidden="true">2</span></span><span class="meta"><b>More Life</b><small class="lab">Drake · 26 plays</small></span></a><a class="cf" data-art="https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/96/a5/09/96a50916-169b-724c-b722-b8c474406352/13UAAIM68691.rgb.jpg/200x200bb.jpg" href="https://music.apple.com/gb/album/a-world-alone/1440818584" target="_blank" rel="noopener" aria-label="Pure Heroine by Lorde, rank 3, 22 plays in Apple Music"><span class="art"><img src="https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/96/a5/09/96a50916-169b-724c-b722-b8c474406352/13UAAIM68691.rgb.jpg/600x600bb.jpg" width="600" height="600" alt="" decoding="async" loading="lazy"><span class="badge no" aria-hidden="true">3</span></span><span class="meta"><b>Pure Heroine</b><small class="lab">Lorde · 22 plays</small></span></a><a class="cf" data-art="https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/e7/d0/25/e7d0257a-8fa2-a3c5-09d9-872c43cf7a43/artwork.jpg/200x200bb.jpg" href="https://music.apple.com/gb/album/pain-interlude/1589684237" target="_blank" rel="noopener" aria-label="Pain Interlude by Tskinz, rank 4, 21 plays in Apple Music"><span class="art"><img src="https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/e7/d0/25/e7d0257a-8fa2-a3c5-09d9-872c43cf7a43/artwork.jpg/600x600bb.jpg" width="600" height="600" alt="" decoding="async" loading="lazy"><span class="badge no" aria-hidden="true">4</span></span><span class="meta"><b>Pain Interlude</b><small class="lab">Tskinz · 21 plays</small></span></a><a class="cf" data-art="https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/78/7f/a6/787fa6d6-6e3d-8b11-ede3-61c262979b3f/810043682046.jpg/200x200bb.jpg" href="https://music.apple.com/gb/album/met-gala/1525028341" target="_blank" rel="noopener" aria-label="WUNNA by Gunna, rank 5, 20 plays in Apple Music"><span class="art"><img src="https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/78/7f/a6/787fa6d6-6e3d-8b11-ede3-61c262979b3f/810043682046.jpg/600x600bb.jpg" width="600" height="600" alt="" decoding="async" loading="lazy"><span class="badge no" aria-hidden="true">5</span></span><span class="meta"><b>WUNNA</b><small class="lab">Gunna · 20 plays</small></span></a></div></section><section class="sec" aria-labelledby="h-genres"><h2 class="sh" id="h-genres">Genres</h2><ul class="genres glass"><li class="g"><span class="g-n">Hip-Hop/Rap</span><span class="g-b" aria-hidden="true"><i style="width:79.3%"></i></span><span class="g-v">23%</span></li><li class="g"><span class="g-n">Alternative</span><span class="g-b" aria-hidden="true"><i style="width:58.6%"></i></span><span class="g-v">17%</span></li><li class="g"><span class="g-n">Pop</span><span class="g-b" aria-hidden="true"><i style="width:55.2%"></i></span><span class="g-v">16%</span></li><li class="g"><span class="g-n">Rock</span><span class="g-b" aria-hidden="true"><i style="width:27.6%"></i></span><span class="g-v">8%</span></li><li class="g"><span class="g-n">Electronic</span><span class="g-b" aria-hidden="true"><i style="width:24.1%"></i></span><span class="g-v">7%</span></li><li class="g other"><span class="g-n">Everything else</span><span class="g-b" aria-hidden="true"><i style="width:100.0%"></i></span><span class="g-v">29%</span></li></ul></section><section class="sec fun" aria-label="Highlights"><div class="f glass niche"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 14.3 9l5.7.5-4.3 3.8 1.3 5.7L12 16l-5 3 1.3-5.7L4 9.5 9.7 9Z" fill="currentColor"/></svg></span><p class="l">Most niche genre</p><p class="v">Country</p><p class="s">1 play · 1 song</p></div><div class="f glass oled-card"><span class="oled">34:19</span><p class="l">Longest song</p><p class="s">Hot (Remix) [feat. Gunna and Travis Scott]</p></div></section><section class="persona" data-glint aria-labelledby="h-persona"><div class="top"><p class="l">Listening personality</p><span class="seal" aria-hidden="true">21·10</span></div><h2 id="h-persona">The hip‑hop curator</h2><p class="line">40 in every 100 plays are hip-hop or alternative.</p><p class="spec ed">Edition // 2021.10</p><span class="sheen" aria-hidden="true"></span></section><section class="sec" aria-labelledby="h-mom" data-art="https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/78/7f/a6/787fa6d6-6e3d-8b11-ede3-61c262979b3f/810043682046.jpg/200x200bb.jpg"><h2 class="sh" id="h-mom">Month on month</h2><ul class="list mom glass"><li><div class="row"><span class="mi" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 4.6 2.9 6.9 7.5 7.5-4.6.6-6.9 2.9-7.5 7.5-.6-4.6-2.9-6.9-7.5-7.5 4.6-.6 6.9-2.9 7.5-7.5Z" fill="currentColor"/><circle cx="19" cy="19" r="2" fill="currentColor"/></svg></span><span class="rm"><b>New entries</b><small>In your top 10</small></span><span class="stack"><a class="art" href="https://music.apple.com/gb/album/pain-interlude/1589684237?i=1589684238" target="_blank" rel="noopener" aria-label="Pain Interlude by Tskinz in Apple Music"><img src="https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/e7/d0/25/e7d0257a-8fa2-a3c5-09d9-872c43cf7a43/artwork.jpg/200x200bb.jpg" width="200" height="200" alt="" decoding="async" loading="lazy"></a><a class="art" href="https://music.apple.com/gb/album/ice-n-cream-feat-kamakaze/1577554178?i=1577554182" target="_blank" rel="noopener" aria-label="Ice N Cream by Songer in Apple Music"><img src="https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/17/a5/09/17a5092f-8855-4ac9-ad35-8b2da8c05319/artwork.jpg/200x200bb.jpg" width="200" height="200" alt="" decoding="async" loading="lazy"></a><a class="art" href="https://music.apple.com/gb/search?term=Have+It+All+%28feat.+Pharrell%29+Gucci+Mane" target="_blank" rel="noopener" aria-label="Have It All (feat. Pharrell) by Gucci Mane in Apple Music"><img src="../art/94E20257734CD974-200.jpg" width="200" height="200" alt="" decoding="async" loading="lazy"></a><a class="art" href="https://music.apple.com/gb/album/off-the-grid/1587795158?i=1587795282" target="_blank" rel="noopener" aria-label="Off The Grid by Kanye West in Apple Music"><img src="https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/62/13/7b/62137b3f-7722-59f5-2ee1-b5aff9426869/21UMGIM64738.rgb.jpg/200x200bb.jpg" width="200" height="200" alt="" decoding="async" loading="lazy"></a></span><span class="num">9</span></div></li><li><a class="row" href="https://music.apple.com/gb/album/met-gala/1525028341?i=1525028912" target="_blank" rel="noopener" aria-label="MET GALA by Gunna, biggest climber, #229 → #9 in Apple Music"><span class="art"><img src="https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/78/7f/a6/787fa6d6-6e3d-8b11-ede3-61c262979b3f/810043682046.jpg/200x200bb.jpg" width="200" height="200" alt="" decoding="async" loading="lazy"></span><span class="rm"><b>MET GALA</b><small>Biggest climber · #229 → #9</small></span><span class="rv up">▲ 220</span><svg class="chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a class="row" href="https://music.apple.com/gb/album/the-percocet-stripper-joint/1017053934?i=1017055101" target="_blank" rel="noopener" aria-label="The Percocet &amp; Stripper Joint by Future, biggest faller, #7 → #151 in Apple Music"><span class="art"><img src="https://is1-ssl.mzstatic.com/image/thumb/Music211/v4/0a/46/ab/0a46ab3a-2415-0659-2cc2-f3f173144bd5/886445328530.jpg/200x200bb.jpg" width="200" height="200" alt="" decoding="async" loading="lazy"></span><span class="rm"><b>The Percocet &amp; Stripper Joint</b><small>Biggest faller · #7 → #151</small></span><span class="rv down">▼ 144</span><svg class="chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></section><section class="sec" aria-labelledby="h-songs"><h2 class="sh" id="h-songs">Top songs <small>of 806</small></h2><ol class="list glass"><li><a class="row" href="https://music.apple.com/gb/album/pain-interlude/1589684237?i=1589684238" target="_blank" rel="noopener" aria-label="Pain Interlude by Tskinz, rank 1, 21 plays in Apple Music"><span class="rk" aria-hidden="true">1</span><span class="art"><img src="https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/e7/d0/25/e7d0257a-8fa2-a3c5-09d9-872c43cf7a43/artwork.jpg/200x200bb.jpg" width="200" height="200" alt="" decoding="async" loading="lazy"></span><span class="rm"><b>Pain Interlude</b><small>Tskinz</small></span><span class="rv" aria-hidden="true">21</span><svg class="chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a class="row" href="https://music.apple.com/gb/album/ice-n-cream-feat-kamakaze/1577554178?i=1577554182" target="_blank" rel="noopener" aria-label="Ice N Cream by Songer, rank 2=, 15 plays in Apple Music"><span class="rk" aria-hidden="true">2=</span><span class="art"><img src="https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/17/a5/09/17a5092f-8855-4ac9-ad35-8b2da8c05319/artwork.jpg/200x200bb.jpg" width="200" height="200" alt="" decoding="async" loading="lazy"></span><span class="rm"><b>Ice N Cream</b><small>Songer</small></span><span class="rv" aria-hidden="true">15</span><svg class="chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a class="row" href="https://music.apple.com/gb/search?term=Have+It+All+%28feat.+Pharrell%29+Gucci+Mane" target="_blank" rel="noopener" aria-label="Have It All (feat. Pharrell) by Gucci Mane, rank 2=, 15 plays in Apple Music"><span class="rk" aria-hidden="true">2=</span><span class="art"><img src="../art/94E20257734CD974-200.jpg" width="200" height="200" alt="" decoding="async" loading="lazy"></span><span class="rm"><b>Have It All (feat. Pharrell)</b><small>Gucci Mane</small></span><span class="rv" aria-hidden="true">15</span><svg class="chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a class="row" href="https://music.apple.com/gb/album/off-the-grid/1587795158?i=1587795282" target="_blank" rel="noopener" aria-label="Off The Grid by Kanye West, rank 4=, 12 plays in Apple Music"><span class="rk" aria-hidden="true">4=</span><span class="art"><img src="https://is1-ssl.mzstatic.com/image/thumb/Music125/v4/62/13/7b/62137b3f-7722-59f5-2ee1-b5aff9426869/21UMGIM64738.rgb.jpg/200x200bb.jpg" width="200" height="200" alt="" decoding="async" loading="lazy"></span><span class="rm"><b>Off The Grid</b><small>Kanye West</small></span><span class="rv" aria-hidden="true">12</span><svg class="chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a class="row" href="https://music.apple.com/gb/album/no-brakes/1554104846?i=1554104852" target="_blank" rel="noopener" aria-label="No Brakes by Rushy, rank 4=, 12 plays in Apple Music"><span class="rk" aria-hidden="true">4=</span><span class="art"><img src="https://is1-ssl.mzstatic.com/image/thumb/Music114/v4/7b/cf/d3/7bcfd3e0-7f10-89ef-655b-4f6ab4d2586d/5059713319126_cover.jpg/200x200bb.jpg" width="200" height="200" alt="" decoding="async" loading="lazy"></span><span class="rm"><b>No Brakes</b><small>Rushy</small></span><span class="rv" aria-hidden="true">12</span><svg class="chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a class="row" href="https://music.apple.com/gb/album/forget-me-nots-single-version/1319585617?i=1319586690" target="_blank" rel="noopener" aria-label="Forget Me Nots - Remastered by Patrice Rushen, rank 6=, 10 plays in Apple Music"><span class="rk" aria-hidden="true">6=</span><span class="art"><img src="https://is1-ssl.mzstatic.com/image/thumb/Music116/v4/52/1b/e9/521be9ab-8516-4d17-988b-88f89b1d0845/0730003317255.png/200x200bb.jpg" width="200" height="200" alt="" decoding="async" loading="lazy"></span><span class="rm"><b>Forget Me Nots - Remastered</b><small>Patrice Rushen</small></span><span class="rv" aria-hidden="true">10</span><svg class="chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a class="row" href="https://music.apple.com/gb/album/ting-tun-up-feat-yama-sato/1539469465?i=1539469467" target="_blank" rel="noopener" aria-label="Ting Tun Up Part II by Skiifall, rank 6=, 10 plays in Apple Music"><span class="rk" aria-hidden="true">6=</span><span class="art"><img src="https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/7a/f6/cc/7af6cc76-987a-34d6-aa1d-0fd98b29464a/artwork.jpg/200x200bb.jpg" width="200" height="200" alt="" decoding="async" loading="lazy"></span><span class="rm"><b>Ting Tun Up Part II</b><small>Skiifall</small></span><span class="rv" aria-hidden="true">10</span><svg class="chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a class="row" href="https://music.apple.com/gb/album/oblivion-mental/1862638974?i=1862639293" target="_blank" rel="noopener" aria-label="oblivion by quinn, rank 6=, 10 plays in Apple Music"><span class="rk" aria-hidden="true">6=</span><span class="art"><img src="https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/bf/ac/55/bfac55af-2071-ae4b-28cb-ffae595b5a1c/5063614393079.jpg/200x200bb.jpg" width="200" height="200" alt="" decoding="async" loading="lazy"></span><span class="rm"><b>oblivion</b><small>quinn</small></span><span class="rv" aria-hidden="true">10</span><svg class="chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a class="row" href="https://music.apple.com/gb/album/met-gala/1525028341?i=1525028912" target="_blank" rel="noopener" aria-label="MET GALA by Gunna, rank 6=, 10 plays in Apple Music"><span class="rk" aria-hidden="true">6=</span><span class="art"><img src="https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/78/7f/a6/787fa6d6-6e3d-8b11-ede3-61c262979b3f/810043682046.jpg/200x200bb.jpg" width="200" height="200" alt="" decoding="async" loading="lazy"></span><span class="rm"><b>MET GALA</b><small>Gunna</small></span><span class="rv" aria-hidden="true">10</span><svg class="chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a class="row" href="https://music.apple.com/gb/album/nasty-girl-on-camera/1525028341?i=1525029164" target="_blank" rel="noopener" aria-label="NASTY GIRL / ON CAMERA by Gunna, rank 6=, 10 plays in Apple Music"><span class="rk" aria-hidden="true">6=</span><span class="art"><img src="https://is1-ssl.mzstatic.com/image/thumb/Music124/v4/78/7f/a6/787fa6d6-6e3d-8b11-ede3-61c262979b3f/810043682046.jpg/200x200bb.jpg" width="200" height="200" alt="" decoding="async" loading="lazy"></span><span class="rm"><b>NASTY GIRL / ON CAMERA</b><small>Gunna</small></span><span class="rv" aria-hidden="true">10</span><svg class="chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a class="row" href="https://music.apple.com/gb/search?term=Passion" target="_blank" rel="noopener" aria-label="Passion by PinkPantheress, rank 11=, 9 plays in Apple Music"><span class="rk" aria-hidden="true">11=</span><span class="art"><span class="ph" style="--h:219" aria-hidden="true">P</span></span><span class="rm"><b>Passion</b><small>PinkPantheress</small></span><span class="rv" aria-hidden="true">9</span><svg class="chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a class="row" href="https://music.apple.com/gb/search?term=101+FM" target="_blank" rel="noopener" aria-label="101 FM by Little Simz, rank 11=, 9 plays in Apple Music"><span class="rk" aria-hidden="true">11=</span><span class="art"><span class="ph" style="--h:247" aria-hidden="true">1</span></span><span class="rm"><b>101 FM</b><small>Little Simz</small></span><span class="rv" aria-hidden="true">9</span><svg class="chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a class="row" href="https://music.apple.com/gb/search?term=Wats+Apenin%27" target="_blank" rel="noopener" aria-label="Wats Apenin&#x27; by Aystar, rank 11=, 9 plays in Apple Music"><span class="rk" aria-hidden="true">11=</span><span class="art"><span class="ph" style="--h:340" aria-hidden="true">W</span></span><span class="rm"><b>Wats Apenin&#x27;</b><small>Aystar</small></span><span class="rv" aria-hidden="true">9</span><svg class="chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a class="row" href="https://music.apple.com/gb/search?term=Top+Off" target="_blank" rel="noopener" aria-label="Top Off by Gunna, rank 11=, 9 plays in Apple Music"><span class="rk" aria-hidden="true">11=</span><span class="art"><span class="ph" style="--h:245" aria-hidden="true">T</span></span><span class="rm"><b>Top Off</b><small>Gunna</small></span><span class="rv" aria-hidden="true">9</span><svg class="chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a class="row" href="https://music.apple.com/gb/search?term=Everybody+Everybody" target="_blank" rel="noopener" aria-label="Everybody Everybody by Black Box, rank 11=, 9 plays in Apple Music"><span class="rk" aria-hidden="true">11=</span><span class="art"><span class="ph" style="--h:266" aria-hidden="true">E</span></span><span class="rm"><b>Everybody Everybody</b><small>Black Box</small></span><span class="rv" aria-hidden="true">9</span><svg class="chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a class="row" href="https://music.apple.com/gb/search?term=Come+Outside" target="_blank" rel="noopener" aria-label="Come Outside by City Girls, rank 16=, 8 plays in Apple Music"><span class="rk" aria-hidden="true">16=</span><span class="art"><span class="ph" style="--h:96" aria-hidden="true">C</span></span><span class="rm"><b>Come Outside</b><small>City Girls</small></span><span class="rv" aria-hidden="true">8</span><svg class="chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a class="row" href="https://music.apple.com/gb/search?term=TSU" target="_blank" rel="noopener" aria-label="TSU by Drake, rank 16=, 8 plays in Apple Music"><span class="rk" aria-hidden="true">16=</span><span class="art"><span class="ph" style="--h:234" aria-hidden="true">T</span></span><span class="rm"><b>TSU</b><small>Drake</small></span><span class="rv" aria-hidden="true">8</span><svg class="chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a class="row" href="https://music.apple.com/gb/search?term=Airplane+Mode+%28feat.+NSG%29" target="_blank" rel="noopener" aria-label="Airplane Mode (feat. NSG) by Nines, rank 16=, 8 plays in Apple Music"><span class="rk" aria-hidden="true">16=</span><span class="art"><span class="ph" style="--h:52" aria-hidden="true">A</span></span><span class="rm"><b>Airplane Mode (feat. NSG)</b><small>Nines</small></span><span class="rv" aria-hidden="true">8</span><svg class="chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a class="row" href="https://music.apple.com/gb/search?term=She+Can%27t+Love+You" target="_blank" rel="noopener" aria-label="She Can&#x27;t Love You by Chemise, rank 16=, 8 plays in Apple Music"><span class="rk" aria-hidden="true">16=</span><span class="art"><span class="ph" style="--h:215" aria-hidden="true">S</span></span><span class="rm"><b>She Can&#x27;t Love You</b><small>Chemise</small></span><span class="rv" aria-hidden="true">8</span><svg class="chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a class="row" href="https://music.apple.com/gb/search?term=Drip+or+Drown" target="_blank" rel="noopener" aria-label="Drip or Drown by Gunna, rank 16=, 8 plays in Apple Music"><span class="rk" aria-hidden="true">16=</span><span class="art"><span class="ph" style="--h:60" aria-hidden="true">D</span></span><span class="rm"><b>Drip or Drown</b><small>Gunna</small></span><span class="rv" aria-hidden="true">8</span><svg class="chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a class="row" href="https://music.apple.com/gb/search?term=Leave+With+You" target="_blank" rel="noopener" aria-label="Leave With You by 2XM &amp; Quails, rank 16=, 8 plays in Apple Music"><span class="rk" aria-hidden="true">16=</span><span class="art"><span class="ph" style="--h:182" aria-hidden="true">L</span></span><span class="rm"><b>Leave With You</b><small>2XM &amp; Quails</small></span><span class="rv" aria-hidden="true">8</span><svg class="chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a class="row" href="https://music.apple.com/gb/search?term=He+Won%27t+Go" target="_blank" rel="noopener" aria-label="He Won&#x27;t Go by Adele, rank 16=, 8 plays in Apple Music"><span class="rk" aria-hidden="true">16=</span><span class="art"><span class="ph" style="--h:268" aria-hidden="true">H</span></span><span class="rm"><b>He Won&#x27;t Go</b><small>Adele</small></span><span class="rv" aria-hidden="true">8</span><svg class="chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a class="row" href="https://music.apple.com/gb/search?term=Can%27t+Keep+A+Good+Man+Down" target="_blank" rel="noopener" aria-label="Can&#x27;t Keep A Good Man Down by Jason Joshua &amp; The Beholders, rank 16=, 8 plays in Apple Music"><span class="rk" aria-hidden="true">16=</span><span class="art"><span class="ph" style="--h:91" aria-hidden="true">C</span></span><span class="rm"><b>Can&#x27;t Keep A Good Man Down</b><small>Jason Joshua &amp; The Beholders</small></span><span class="rv" aria-hidden="true">8</span><svg class="chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a class="row" href="https://music.apple.com/gb/search?term=Cherry-Coloured+Funk" target="_blank" rel="noopener" aria-label="Cherry-Coloured Funk by Cocteau Twins, rank 24=, 7 plays in Apple Music"><span class="rk" aria-hidden="true">24=</span><span class="art"><span class="ph" style="--h:169" aria-hidden="true">C</span></span><span class="rm"><b>Cherry-Coloured Funk</b><small>Cocteau Twins</small></span><span class="rv" aria-hidden="true">7</span><svg class="chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li><li><a class="row" href="https://music.apple.com/gb/search?term=Double+CC%27s" target="_blank" rel="noopener" aria-label="Double CC&#x27;s by City Girls, rank 24=, 7 plays in Apple Music"><span class="rk" aria-hidden="true">24=</span><span class="art"><span class="ph" style="--h:341" aria-hidden="true">D</span></span><span class="rm"><b>Double CC&#x27;s</b><small>City Girls</small></span><span class="rv" aria-hidden="true">7</span><svg class="chev" viewBox="0 0 8 14" aria-hidden="true"><path d="M1.5 1.5 6.5 7l-5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ol></section><section class="sec" aria-labelledby="h-pl"><h2 class="sh" id="h-pl">Tom&#8217;s Top 100</h2><div class="embed glass"><iframe title="Tom&#8217;s Top 100 on Apple Music" loading="lazy" allow="autoplay *; encrypted-media *;" frameborder="0" height="450" style="width:100%;max-width:660px;overflow:hidden;background:transparent;" sandbox="allow-forms allow-popups allow-same-origin allow-scripts allow-storage-access-by-user-activation allow-top-navigation-by-user-activation" src="https://embed.music.apple.com/gb/playlist/toms-top-100/pl.u-11zB5YgINomkab"></iframe></div></section></main><script>
+(function(){
+var D=document,still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,hasIO='IntersectionObserver' in window;
+var n=D.querySelector('.nav'),h=D.querySelector('h1');
+if(n&&h&&hasIO){new IntersectionObserver(function(es){n.classList.toggle('on',!es[0].isIntersecting)},{rootMargin:'-'+n.offsetHeight+'px 0px 0px 0px'}).observe(h);}
+
+/* damped studio sheen */
+D.querySelectorAll('[data-glint]').forEach(function(el){
+  var tx=0,ty=0,cx=null,cy=0,raf=0,k=still?1:.16;
+  function step(){raf=0;var r=el.getBoundingClientRect();cx+=(tx-cx)*k;cy+=(ty-cy)*k;
+    el.style.setProperty('--mx',cx.toFixed(1)+'px');el.style.setProperty('--my',cy.toFixed(1)+'px');el.style.setProperty('--hx',(cx/r.width).toFixed(3));
+    if(Math.abs(tx-cx)>.5||Math.abs(ty-cy)>.5)raf=requestAnimationFrame(step);}
+  el.addEventListener('pointermove',function(ev){var r=el.getBoundingClientRect();tx=ev.clientX-r.left;ty=ev.clientY-r.top;
+    if(cx===null){cx=tx;cy=ty;}el.classList.add('lit');if(!raf)raf=requestAnimationFrame(step);});
+  el.addEventListener('pointerleave',function(){el.classList.remove('lit');});});
+
+/* living backdrop: colours of the artwork for the chapter on screen */
+var mesh=D.querySelector('.mesh'),layers=mesh?mesh.querySelectorAll('.ml'):[],cur=0,key='base',want='base',chapter=null,memo={};
+var rs=getComputedStyle(D.documentElement),base=[1,2,3,4].map(function(i){return rs.getPropertyValue('--c'+i).trim();});
+function paint(k,cols){if(k===key||layers.length<2)return;key=k;var nx=layers[1-cur];
+  cols.forEach(function(c,i){nx.style.setProperty('--m'+(i+1),c);});nx.classList.add('on');layers[cur].classList.remove('on');cur=1-cur;}
+function hsl(r,g,b){r/=255;g/=255;b/=255;var mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,s=0,hh=0,d=mx-mn;
+  if(d){s=l>.5?d/(2-mx-mn):d/(mx+mn);hh=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;hh/=6;}return[hh,l,s];}
+function pick(src,cb){if(memo[src])return cb(memo[src]);var im=new Image();im.crossOrigin='anonymous';
+  im.onload=function(){try{var N=32,cv=D.createElement('canvas');cv.width=cv.height=N;var x=cv.getContext('2d');x.drawImage(im,0,0,N,N);
+    var p=x.getImageData(0,0,N,N).data,B={};
+    for(var i=0;i<p.length;i+=4){var q=(p[i]/24|0)+','+(p[i+1]/24|0)+','+(p[i+2]/24|0),b=B[q]||(B[q]=[0,0,0,0]);b[0]+=p[i];b[1]+=p[i+1];b[2]+=p[i+2];b[3]++;}
+    var C=Object.keys(B).map(function(q){var b=B[q],c=[b[0]/b[3],b[1]/b[3],b[2]/b[3]],t=hsl(c[0],c[1],c[2]);
+      return{c:c,t:t,w:b[3]*(.3+t[2])*(t[1]<.08||t[1]>.94?.35:1)};}).sort(function(a,b){return b.w-a.w;});
+    var out=[];C.forEach(function(o){if(out.length<4&&out.every(function(u){var r=u.c[0]-o.c[0],g=u.c[1]-o.c[1],bb=u.c[2]-o.c[2];return Math.sqrt(r*r+g*g+bb*bb)>60;}))out.push(o);});
+    if(!out.length)return;
+    while(out.length<4){var f=out[0].t;out.push({t:[(f[0]+.07*out.length)%1,f[1],f[2]]});}
+    var grey=out.every(function(o){return o.t[2]<.1;});
+    var cols=out.map(function(o){var t=o.t,l=Math.min(Math.max(t[1],.3),.62),s=grey?t[2]:Math.max(t[2],.38);
+      return 'hsl('+(t[0]*360).toFixed(1)+' '+(s*100).toFixed(1)+'% '+(l*100).toFixed(1)+'%)';});
+    memo[src]=cols;cb(cols);}catch(e){}};
+  im.src=src;}
+function tintFor(el){chapter=el;
+  if(el.dataset.pal){want='p'+el.dataset.pal;paint(want,el.dataset.pal.split(','));return;}
+  var fl=el.querySelector('.flow'),on=fl&&fl.querySelector('.cf.on'),src=(on&&on.dataset.art)||el.dataset.art;
+  if(!src){want='base';paint('base',base);return;}
+  want=src;pick(src,function(cols){if(want===src)paint(src,cols);});}
+if(hasIO&&layers.length>1){var mo=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting)tintFor(en.target);});},{rootMargin:'-48% 0px -48% 0px'});
+  D.querySelectorAll('main > :not(.months),.month-card').forEach(function(el){mo.observe(el);});}
+
+/* cover flow: centres come from layout (offsetLeft), never from the transformed boxes, so there is no feedback jitter;
+   each frame only writes styles. Side covers stack: the first neighbour tucks in by 40% of a cover, the rest by 55% of a step */
+D.querySelectorAll('.flow').forEach(function(f){
+  var cards=[].slice.call(f.children),raf=0,active=null,mid=[],step=1,A=0,B=0;
+  function measure(){var w=cards.length?cards[0].offsetWidth:1;mid=cards.map(function(el){return el.offsetLeft+el.offsetWidth/2;});
+    step=cards.length>1?(mid[1]-mid[0])||w:w;A=w*.4;B=step*.55;place();}
+  function place(){raf=0;var c=f.scrollLeft+f.clientWidth/2,on=null,best=1e9;
+    for(var i=0;i<cards.length;i++){var el=cards[i],d=(mid[i]-c)/step,ad=Math.abs(d),sg=d<0?-1:1,a1=Math.min(ad,1),
+      tx=-sg*(a1*A+Math.max(Math.min(ad,8)-1,0)*B);
+      el.style.setProperty('--tx',tx.toFixed(1)+'px');el.style.setProperty('--d',(sg*a1).toFixed(3));el.style.setProperty('--ad',a1.toFixed(3));
+      el.style.zIndex=String(100-Math.round(Math.min(ad,9)*10));if(ad<best){best=ad;on=el;}}
+    if(on!==active){if(active)active.classList.remove('on');if(on)on.classList.add('on');active=on;if(chapter&&chapter.contains(f))tintFor(chapter);}}
+  f.addEventListener('scroll',function(){if(!raf)raf=requestAnimationFrame(place);},{passive:true});
+  if('ResizeObserver' in window)new ResizeObserver(measure).observe(f);else window.addEventListener('resize',measure);
+  measure();
+  cards.forEach(function(el,i){el.addEventListener('click',function(ev){if(el!==active){ev.preventDefault();
+    f.scrollTo({left:mid[i]-f.clientWidth/2,behavior:still?'auto':'smooth'});}},true);});
+});
+
+/* chapters arrive in a wave as they scroll in */
+if(hasIO&&!still){D.documentElement.classList.add('js');
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});},{rootMargin:'0px'});
+  D.querySelectorAll('.sec,.persona,.months').forEach(function(b){
+    var items=[],sh=b.querySelector(':scope > .sh'),inner=b.querySelector(':scope > .bento,:scope > .list,:scope > .genres');
+    if(b.classList.contains('persona'))items=[b];
+    else{if(sh)items.push(sh);
+      if(inner)items=items.concat([].slice.call(inner.children));
+      else [].forEach.call(b.children,function(ch){if(ch!==sh)items.push(ch);});}
+    items.forEach(function(el,i){el.classList.add('wv');el.style.setProperty('--i',Math.min(i,14));});
+    io.observe(b);});}
+
+/* home-screen app: offline copies of visited months */
+var mf=D.querySelector('link[rel=manifest]');
+if(mf&&'serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register(new URL('sw.js',mf.href).href).catch(function(){});}
+})();
+</script></body></html>
